@@ -1,0 +1,33 @@
+# Wowhead Coordinate Mapper
+
+A userscript for Firefox that highlights map coordinates (`46, 73`, `/way 46.3 73.9`, `45,2 67,8`) in Wowhead comments and guides. Clicking one shows the point on the right zone map. Built for WoW Forever first; see [DESIGN.md](DESIGN.md) for how it works.
+
+It needs a Firefox with CSS anchor positioning, which Firefox turned on by default in early 2026.
+
+## Install
+
+With [Violentmonkey](https://violentmonkey.github.io/) installed, open `wowhead-coord-mapper.user.js` in Firefox: drag it onto the tab strip, or open its `file://` URL. Violentmonkey shows its installer.
+
+- **Install** installs a one-off copy.
+- **Track external edits** installs it and reinstalls it whenever the file is saved, for as long as both the installer tab and the file's tab stay open. Ticking "Reload tab" also reloads the matching Wowhead tab after each change.
+
+Firefox can be slow to notice changes to a file that hasn't been edited for a while ([Violentmonkey docs](https://violentmonkey.github.io/posts/how-to-edit-scripts-with-your-favorite-editor/)). If it lags, serve the folder instead with `python3 -m http.server 8080 --bind 127.0.0.1` and open `http://localhost:8080/wowhead-coord-mapper.user.js`.
+
+## Development
+
+Node 24 and Firefox must be available to develop this extension.
+
+```sh
+node --test                                  # unit tests
+node tools/check.mjs                         # live Wowhead pages in headless Firefox; screenshots go to out/
+node tools/check.mjs guide                   # only pages whose URL contains "guide"
+node tools/check.mjs --out DIR               # save screenshots to DIR instead
+node tools/eval.mjs <url> '<expression>'     # print a value from a live page
+node tools/bench.mjs                         # time the script on generated pages of 300 and 2,000 comments
+```
+
+The tools look for `firefox` on `PATH`; set `FIREFOX=/path/to/firefox` otherwise. They start a separate headless Firefox with a throwaway profile, so they don't touch your normal browser.
+
+## Performance
+
+On a test page with 300 comments, the script finishes its work in under a tenth of a second on a typical desktop PC (measured on an AMD Ryzen 9 5900X).

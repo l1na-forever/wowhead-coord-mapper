@@ -1,0 +1,7 @@
+We're building a GreaseMonkey script that augments wowhead.com comments who list coordinates. Often, comments for any manner of wowhead entity will call out a specific coordinate to arrive at for a quest, in a simple X,Y cartesian plane (sometimes with a few decimals of precision, but sometimes not). For example, 45,67 or 13.689, 19.222. A player can see these coordinates in-game, because WoW displays them (both as current location, and wherever you mouse over in the map), but the problem is that it's a manual process of going back and forth between wowhead and WoW to figure out what the coords mean.
+
+What we'll implement is an extension that detects and highlights coordinates throughout WoWHead pages. When hovered, a popup will show the coordinate's point superimposed on the correct area's map. This is targeting Firefox.
+
+There's little room for package management or dependencies, given that it's a GreaseMonkey script, but if you do need to use one, please prompt me beforehand. Human readability of the code is a big plus, so that others can audit; with this in mind, keep comments brief, and avoid duplication in comments (e.g., explaining the same concept in multiple places, or over-justifying a decision).
+
+The first step of this will be to come up with a design plan for the extension, before writing it up. Based on the initial design plan, we'll come up with a proper verification loop together, so that you can rapidly iterate while confident of your changes.

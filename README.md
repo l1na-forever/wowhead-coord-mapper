@@ -23,10 +23,12 @@ To try your working copy, open `wowhead-coord-mapper.user.js` in Firefox: drag i
 Firefox can be slow to notice changes to a file that hasn't been edited for a while ([Violentmonkey docs](https://violentmonkey.github.io/posts/how-to-edit-scripts-with-your-favorite-editor/)). If it lags, serve the folder instead with `python3 -m http.server 8080 --bind 127.0.0.1` and open `http://localhost:8080/wowhead-coord-mapper.user.js`.
 
 ```sh
+make                                         # unit tests and benchmark, as CI runs on each push to main and pull request
 node --test                                  # unit tests
-node tools/check.mjs                         # live Wowhead pages in headless Firefox; screenshots go to out/
+make check                                   # live Wowhead pages in headless Firefox (node tools/check.mjs); screenshots go to out/
 node tools/check.mjs guide                   # only pages whose URL contains "guide"
 node tools/check.mjs --out DIR               # save screenshots to DIR instead
+make clean                                   # delete out/
 node tools/eval.mjs <url> '<expression>'     # print a value from a live page
 node tools/bench.mjs                         # time the script on generated pages of 300 and 2,000 comments
 ```

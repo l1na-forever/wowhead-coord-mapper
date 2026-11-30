@@ -1,16 +1,17 @@
 // Times the userscript in headless Firefox on a synthetic page of Wowhead-style comments, with Wowhead's
-// globals stubbed. The zone lists come from live pages; the comments are generated from a fixed seed, so runs
-// are comparable. Firefox reports times to the millisecond.
+// globals stubbed. It needs no network: the zone lists are a snapshot in bench-zones.json (refresh it from
+// WH.getPageData('menu.def.zones') with tools/eval.mjs), and the comments are generated from a fixed seed, so
+// runs are comparable. Firefox reports times to the millisecond.
 // Usage: node tools/bench.mjs [--comments 300,2000]   (set FIREFOX if firefox isn't on PATH)
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { menuZones } from '../wowhead-coord-mapper.user.js';
 import { launchFirefox } from './bidi.mjs';
 
 const VERSIONS = {
-  forever: { url: 'https://www.wowhead.com/forever/object=415106/burned-out-remains', envKey: 'classicplus', isRetail: false },
-  retail: { url: 'https://www.wowhead.com/zone=1519/stormwind-city', envKey: 'live', isRetail: true },
+  forever: { envKey: 'classicplus', isRetail: false },
+  retail: { envKey: 'live', isRetail: true },
 };
+const ZONES = JSON.parse(readFileSync(new URL('./bench-zones.json', import.meta.url), 'utf8')); // version -> [[id, name]]
 const RUNS = 5; // fresh page each, median reported
 
 // Filler for generated comments; zone names, typos of them and coordinates are mixed in.
@@ -25,16 +26,11 @@ const userscript = readFileSync(new URL('../wowhead-coord-mapper.user.js', impor
 
 const browser = await launchFirefox();
 try {
-  const menus = {};
-  for (const [version, { url }] of Object.entries(VERSIONS)) {
-    await browser.navigate(url);
-    menus[version] = await browser.evaluate(`WH.getPageData('menu.def.zones')`);
-  }
-
   console.log('version  comments  highlights  scan (ms)  rescan (ms)  popup (ms, first/later)');
-  for (const [version, menu] of Object.entries(menus)) {
+  for (const [version, zones] of Object.entries(ZONES)) {
+    const menu = zones.map(([id, name]) => [String(id), name, `/zone=${id}`]); // shaped like Wowhead's menu rows
     for (const count of options.comments.split(',').map(Number)) {
-      const html = comments(count, menuZones(menu).map((z) => z.name), seededRandom(1));
+      const html = comments(count, zones.map(([, name]) => name), seededRandom(1));
       const runs = [];
       for (let run = 0; run < RUNS; run++) {
         await browser.navigate('data:text/html,<!doctype html><title>bench</title>', 'document.readyState === "complete"');

@@ -106,7 +106,7 @@ Under Node (no `window`) the script exports the pure functions instead of starti
    - edits a synthetic comment in place, as Wowhead does, and checks it's highlighted again.
 
    Screenshots go to `out/`.
-3. **Performance:** `node tools/bench.mjs` times the startup scan, a rescan and opening the popup on generated pages of 300 and 2,000 comments, with the Forever and retail zone lists. Typo matching is most of the scan.
+3. **Performance:** `node tools/bench.mjs` times the startup scan, a rescan and opening the popup on generated pages of 300 and 2,000 comments, with snapshots of the Forever and retail zone lists (`tools/bench-zones.json`), so it needs no network. Typo matching is most of the scan.
 4. **Exploring:** `node tools/eval.mjs <url> <expression>` prints a value from a live page.
 5. **Manual:** Firefox with the script installed through Violentmonkey.
 

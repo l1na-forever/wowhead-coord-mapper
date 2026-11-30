@@ -2,6 +2,8 @@
 
 A userscript for Firefox that highlights map coordinates (`46, 73`, `/way 46.3 73.9`, `45,2 67,8`) in Wowhead comments and guides. Clicking one shows the point on the right zone map. Built for WoW Forever first; see [DESIGN.md](DESIGN.md) for how it works.
 
+![The popup for "37, 50 in Westfall": a map of Westfall with a pin at those coordinates](screenshot.png)
+
 It needs a Firefox with CSS anchor positioning, which Firefox turned on by default in early 2026.
 
 ## Install

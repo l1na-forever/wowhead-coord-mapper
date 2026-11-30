@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: make test
+      # Uses the runner's preinstalled Firefox; the timings also go to the run's summary page.
+      - name: make bench
+        shell: bash
+        run: |
+          firefox --version
+          { echo '```'; make --silent bench; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -110,4 +110,6 @@ Under Node (no `window`) the script exports the pure functions instead of starti
 4. **Exploring:** `node tools/eval.mjs <url> <expression>` prints a value from a live page.
 5. **Manual:** Firefox with the script installed through Violentmonkey.
 
+GitHub Actions (`.github/workflows/ci.yml`) runs `make`, the unit tests and the benchmark, on every push to `main` and every pull request, and adds the timings to the run's summary page. The live page check stays out of CI: it depends on Wowhead's current comments and on passing its bot check from GitHub's servers.
+
 For several seconds after load, a Wowhead page's timers run seconds late in headless Firefox. `bidi.mjs` waits for them to run on time before testing.

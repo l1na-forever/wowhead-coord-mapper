@@ -4,6 +4,8 @@
 // @author       Lina <61861965+l1na-forever@users.noreply.github.com>
 // @version      0.1.0
 // @description  Highlights map coordinates in Wowhead comments and guides; click one to see it on the zone map.
+// @downloadURL  https://raw.githubusercontent.com/l1na-forever/wowhead-coord-mapper/main/wowhead-coord-mapper.user.js
+// @updateURL    https://raw.githubusercontent.com/l1na-forever/wowhead-coord-mapper/main/wowhead-coord-mapper.user.js
 // @match        https://www.wowhead.com/*
 // @exclude      https://www.wowhead.com/diablo*
 // @grant        none

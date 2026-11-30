@@ -6,16 +6,21 @@ It needs a Firefox with CSS anchor positioning, which Firefox turned on by defau
 
 ## Install
 
-With [Violentmonkey](https://violentmonkey.github.io/) installed, open `wowhead-coord-mapper.user.js` in Firefox: drag it onto the tab strip, or open its `file://` URL. Violentmonkey shows its installer.
+1. Install [Violentmonkey](https://violentmonkey.github.io/) in Firefox.
+2. Open <https://raw.githubusercontent.com/l1na-forever/wowhead-coord-mapper/main/wowhead-coord-mapper.user.js>. Violentmonkey shows its installer; click **Install**.
+
+Violentmonkey checks that address for new versions, so updates arrive on their own.
+
+## Development
+
+Node 24 and Firefox must be available to develop this extension. To release, bump `@version` in the script and push to `main`; Violentmonkey only updates installed copies when the version goes up.
+
+To try your working copy, open `wowhead-coord-mapper.user.js` in Firefox: drag it onto the tab strip, or open its `file://` URL. Violentmonkey shows its installer.
 
 - **Install** installs a one-off copy.
 - **Track external edits** installs it and reinstalls it whenever the file is saved, for as long as both the installer tab and the file's tab stay open. Ticking "Reload tab" also reloads the matching Wowhead tab after each change.
 
 Firefox can be slow to notice changes to a file that hasn't been edited for a while ([Violentmonkey docs](https://violentmonkey.github.io/posts/how-to-edit-scripts-with-your-favorite-editor/)). If it lags, serve the folder instead with `python3 -m http.server 8080 --bind 127.0.0.1` and open `http://localhost:8080/wowhead-coord-mapper.user.js`.
-
-## Development
-
-Node 24 and Firefox must be available to develop this extension.
 
 ```sh
 node --test                                  # unit tests
